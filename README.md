@@ -37,7 +37,6 @@ work, please cite this repository and that paper.
 | File | What it is |
 |---|---|
 | `pack3d.f90` | The program (source code, fully commented). |
-| `pack3d.exe` | Ready-to-run 64-bit Windows build (static: needs nothing else installed). Download it from the [Releases page](https://github.com/justin-c-burton/pack3d/releases) of this repository. |
 | `check_packing.py` | Independently recomputes everything in an output file from the positions and radii and reports PASS or FAIL. |
 | `compare_packings.py` | Tells whether two output files hold the same inherent state. Also contains `read_packing()`, a reader for the output format. |
 | `README.md` | This file. |
@@ -50,22 +49,15 @@ installed (faster for large N) and works without it.
 
 ## 2. Quick start
 
-Windows: download `pack3d.exe` from the
-[Releases page](https://github.com/justin-c-burton/pack3d/releases), put it in a folder
-together with the two Python scripts, open a Command Prompt in that folder and run
-
-```
-pack3d.exe N=1000 phi=0.70 seed=1 method=fire
-```
-
-In PowerShell, write `.\pack3d.exe` instead of `pack3d.exe`. Windows may show an
-"unrecognized app" warning the first time; choose "More info", then "Run anyway".
-
-Mac or Linux, after compiling (Section 3):
+First compile the program (Section 3; one command). Then, in the folder holding it:
 
 ```
 ./pack3d N=1000 phi=0.70 seed=1 method=fire
 ```
+
+On Windows, run it as `pack3d.exe N=1000 phi=0.70 seed=1 method=fire` in a Command
+Prompt, or as `.\pack3d.exe ...` in PowerShell. Examples in the rest of this file use the
+Windows form `pack3d.exe`; on Mac and Linux write `./pack3d` instead.
 
 This prints a short summary:
 
@@ -92,7 +84,10 @@ Any Fortran 2008 compiler works. These commands were tested with gfortran 13.
 |---|---|---|
 | Linux (Debian/Ubuntu) | `sudo apt install gfortran` | `gfortran -O3 pack3d.f90 -o pack3d` |
 | macOS | `brew install gcc` (Homebrew) | `gfortran -O3 pack3d.f90 -o pack3d` |
-| Windows | MSYS2 (msys2.org), then in its UCRT64 shell: `pacman -S mingw-w64-ucrt-x86_64-gcc-fortran` | `gfortran -O3 -static pack3d.f90 -o pack3d.exe` |
+| Windows | MSYS2 (msys2.org), then in its UCRT64 shell: `pacman -S mingw-w64-ucrt-x86_64-gcc-fortran` | `gfortran -O3 -static pack3d.f90 -o pack3d.exe` (in the UCRT64 shell) |
+
+On Windows, `-static` makes `pack3d.exe` self-contained: it then runs from an ordinary
+Command Prompt or PowerShell, and can be copied to other Windows computers.
 
 Compiling also writes three small files, `rng.mod`, `packing.mod` and `minimizers.mod`.
 They are only used during compilation and can be deleted.
