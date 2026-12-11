@@ -37,6 +37,7 @@ work, please cite this repository and that paper.
 | File | What it is |
 |---|---|
 | `pack3d.f90` | The program (source code, fully commented). |
+| `pack3d.exe` | Ready-to-run 64-bit Windows build of `pack3d.f90` (gfortran 13, `-O3 -static`; needs nothing else installed). |
 | `check_packing.py` | Independently recomputes everything in an output file from the positions and radii and reports PASS or FAIL. |
 | `compare_packings.py` | Tells whether two output files hold the same inherent state. Also contains `read_packing()`, a reader for the output format. |
 | `README.md` | This file. |
@@ -49,7 +50,9 @@ installed (faster for large N) and works without it.
 
 ## 2. Quick start
 
-First compile the program (Section 3; one command). Then, in the folder holding it:
+On Windows you can use the included `pack3d.exe` directly (Windows may warn about an
+unrecognized app the first time; choose "More info", then "Run anyway"). Otherwise,
+compile the program first (Section 3; one command). Then, in the folder holding it:
 
 ```
 ./pack3d N=1000 phi=0.70 seed=1 method=fire
@@ -533,6 +536,8 @@ automatically, copy this file to `CLAUDE.md` or `AGENTS.md` in the same folder.
 
 - Build: `gfortran -O3 pack3d.f90 -o pack3d`. For a Windows binary from Linux:
   `x86_64-w64-mingw32-gfortran -O3 -static pack3d.f90 -o pack3d.exe`.
+- The repository includes `pack3d.exe`. Whenever `pack3d.f90` changes, rebuild it with
+  `-O3 -static` and commit it with the source, so the two always match.
 - Before reporting any change as done, also build with
   `gfortran -std=f2008 -pedantic -Wall -Wextra -O0 -g -fcheck=all` and run a small case
   (N ≈ 100) with both methods. There must be no warnings and no runtime errors.
