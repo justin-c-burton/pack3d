@@ -1,0 +1,8 @@
+# compiler output
+*.mod
+*.o
+pack3d
+pack3d.exe
+# packings and Python caches
+*.txt
+__pycache__/
